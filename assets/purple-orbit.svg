@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 480" fill="none">
+  <defs>
+    <radialGradient id="a" cx="0" cy="0" r="1" gradientTransform="translate(297 214) rotate(51) scale(237 251)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EADFFF" stop-opacity=".9"/>
+      <stop offset=".42" stop-color="#B78BFF" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#7A46D9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="b" x1="189" y1="87" x2="371" y2="367" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F4ECFF" stop-opacity=".82"/>
+      <stop offset=".49" stop-color="#C6A8FF" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#6F43CD" stop-opacity=".05"/>
+    </linearGradient>
+    <filter id="c" x="55" y="32" width="444" height="410" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+  <circle cx="297" cy="229" r="189" fill="url(#a)" filter="url(#c)"/>
+  <ellipse cx="305" cy="222" rx="176" ry="80" transform="rotate(-34 305 222)" stroke="url(#b)" stroke-width="2"/>
+  <ellipse cx="305" cy="222" rx="176" ry="80" transform="rotate(29 305 222)" stroke="url(#b)" stroke-width="2"/>
+  <circle cx="305" cy="222" r="60" fill="#E9DDFF" fill-opacity=".23"/>
+  <circle cx="305" cy="222" r="29" fill="#FFF" fill-opacity=".67"/>
+  <circle cx="391" cy="134" r="10" fill="#FFF" fill-opacity=".84"/>
+  <circle cx="193" cy="311" r="7" fill="#D9C5FF" fill-opacity=".74"/>
+</svg>

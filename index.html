@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#15111f" />
+  <meta name="description" content="A private TOEIC study hub for links, notes, and score goals." />
+  <title>TOEIC Study Hub</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon-192.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise-layer" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="TOEIC Study Hub home">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span>TOEIC Study Hub</span>
+      </a>
+      <button class="round-button" id="settingsButton" type="button" aria-label="Open settings">•••</button>
+    </header>
+
+    <section class="hero-card" id="top" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="section-kicker">PRIVATE LEARNING SPACE</p>
+        <h1 id="heroTitle">Make every study link count.</h1>
+        <p class="hero-description">
+          Keep essential TOEIC resources and short notes in one calm, focused workspace.
+        </p>
+        <a class="hero-link" href="#library">Open my library <span aria-hidden="true">↓</span></a>
+      </div>
+      <img class="hero-art" src="assets/purple-orbit.svg" alt="" />
+    </section>
+
+    <section class="score-card glass-card" aria-labelledby="scoreTitle">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">SCORE GOAL</p>
+          <h2 id="scoreTitle">Keep your target visible.</h2>
+        </div>
+        <span class="saved-state" id="scoreSaveState" aria-live="polite">Saved</span>
+      </div>
+
+      <div class="score-layout">
+        <div class="score-ring" id="scoreRing" style="--score-progress: 0deg;">
+          <div class="score-ring-inner">
+            <strong id="scoreProgress">—</strong>
+            <span>progress</span>
+          </div>
+        </div>
+
+        <div class="score-fields">
+          <label class="field">
+            <span>Current score</span>
+            <input id="currentScore" type="number" min="0" max="990" inputmode="numeric" placeholder="e.g. 620" />
+          </label>
+
+          <label class="field">
+            <span>Target score</span>
+            <input id="targetScore" type="number" min="0" max="990" inputmode="numeric" placeholder="e.g. 800" />
+          </label>
+
+          <p class="score-caption" id="scoreCaption">Add your scores to see your progress.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-card glass-card" aria-labelledby="quickTitle">
+      <div class="section-heading quick-heading">
+        <div>
+          <p class="section-kicker">CAPTURE</p>
+          <h2 id="quickTitle">Quick memo</h2>
+        </div>
+        <div class="quick-actions">
+          <span class="saved-state" id="quickSaveState" aria-live="polite">Saved</span>
+          <button class="clear-button" id="clearQuickMemoButton" type="button">Clear</button>
+        </div>
+      </div>
+
+      <textarea
+        id="quickMemo"
+        rows="4"
+        maxlength="1000"
+        placeholder="Write a reminder, a useful phrase, or the next thing you want to practice."
+      ></textarea>
+      <p class="small-help">Clear removes this memo immediately. An Undo action appears briefly after clearing.</p>
+    </section>
+
+    <section class="skills-section" aria-labelledby="skillsTitle">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">FOUR SKILLS</p>
+          <h2 id="skillsTitle">Choose what to improve.</h2>
+        </div>
+      </div>
+
+      <div class="skill-grid">
+        <article class="skill-card skill-listening">
+          <img class="skill-illustration" src="assets/listening-wave.svg" alt="" />
+          <div class="skill-card-content">
+            <div class="skill-label-row">
+              <p class="skill-name">Listening</p>
+              <span class="link-count" data-count="Listening">0 links</span>
+            </div>
+            <h3>Hear the details.</h3>
+            <p>Part 1–4 practice, dictation, shadowing, and audio tools.</p>
+          </div>
+          <div class="skill-card-actions">
+            <button class="mini-primary add-link-button" type="button" data-skill="Listening">Add link</button>
+            <button class="mini-secondary browse-skill-button" type="button" data-skill="Listening">Browse</button>
+          </div>
+        </article>
+
+        <article class="skill-card skill-reading">
+          <img class="skill-illustration" src="assets/reading-lens.svg" alt="" />
+          <div class="skill-card-content">
+            <div class="skill-label-row">
+              <p class="skill-name">Reading</p>
+              <span class="link-count" data-count="Reading">0 links</span>
+            </div>
+            <h3>Read with speed.</h3>
+            <p>Part 5–7 grammar, vocabulary, passages, and timed practice.</p>
+          </div>
+          <div class="skill-card-actions">
+            <button class="mini-primary add-link-button" type="button" data-skill="Reading">Add link</button>
+            <button class="mini-secondary browse-skill-button" type="button" data-skill="Reading">Browse</button>
+          </div>
+        </article>
+
+        <article class="skill-card skill-speaking">
+          <img class="skill-illustration" src="assets/speaking-pulse.svg" alt="" />
+          <div class="skill-card-content">
+            <div class="skill-label-row">
+              <p class="skill-name">Speaking</p>
+              <span class="link-count" data-count="Speaking">0 links</span>
+            </div>
+            <h3>Speak with clarity.</h3>
+            <p>Pronunciation, response practice, recording, and feedback.</p>
+          </div>
+          <div class="skill-card-actions">
+            <button class="mini-primary add-link-button" type="button" data-skill="Speaking">Add link</button>
+            <button class="mini-secondary browse-skill-button" type="button" data-skill="Speaking">Browse</button>
+          </div>
+        </article>
+
+        <article class="skill-card skill-writing">
+          <img class="skill-illustration" src="assets/writing-pen.svg" alt="" />
+          <div class="skill-card-content">
+            <div class="skill-label-row">
+              <p class="skill-name">Writing</p>
+              <span class="link-count" data-count="Writing">0 links</span>
+            </div>
+            <h3>Write with purpose.</h3>
+            <p>Sentence building, email writing, ideas, and review tools.</p>
+          </div>
+          <div class="skill-card-actions">
+            <button class="mini-primary add-link-button" type="button" data-skill="Writing">Add link</button>
+            <button class="mini-secondary browse-skill-button" type="button" data-skill="Writing">Browse</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="library-section glass-card" id="library" aria-labelledby="libraryTitle">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">RESOURCE LIBRARY</p>
+          <h2 id="libraryTitle">Your study links.</h2>
+        </div>
+        <span class="library-hint">Add new links from a skill card above.</span>
+      </div>
+
+      <div class="library-tools">
+        <label class="search-box">
+          <span class="visually-hidden">Search your study links</span>
+          <input id="resourceSearch" type="search" placeholder="Search title, link, or memo" />
+        </label>
+
+        <div class="filter-row" role="group" aria-label="Filter links by skill">
+          <button class="filter-chip is-active" type="button" data-filter="All">All</button>
+          <button class="filter-chip" type="button" data-filter="Listening">Listening</button>
+          <button class="filter-chip" type="button" data-filter="Reading">Reading</button>
+          <button class="filter-chip" type="button" data-filter="Speaking">Speaking</button>
+          <button class="filter-chip" type="button" data-filter="Writing">Writing</button>
+          <button class="filter-chip" type="button" data-filter="Favorites">Saved</button>
+        </div>
+      </div>
+
+      <div class="resource-list" id="resourceList" aria-live="polite"></div>
+    </section>
+
+    <footer class="footer">
+      <p>Works offline after the first successful visit. External study sites still need an internet connection.</p>
+      <button id="exportButton" class="footer-button" type="button">Export backup</button>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span id="toastMessage"></span>
+    <button id="undoButton" type="button" hidden>Undo</button>
+  </div>
+
+  <dialog class="modal" id="addLinkDialog" aria-labelledby="addLinkTitle">
+    <form id="addLinkForm" method="dialog">
+      <div class="modal-header">
+        <div>
+          <p class="section-kicker" id="addLinkSkillLabel">LISTENING</p>
+          <h2 id="addLinkTitle">Add a study link.</h2>
+        </div>
+        <button class="round-button close-button" id="closeAddLinkDialog" type="button" aria-label="Close">×</button>
+      </div>
+
+      <p class="modal-intro">Add only the essentials. You can add more memos to this item later.</p>
+
+      <div class="form-stack">
+        <label class="field">
+          <span>Title</span>
+          <input id="linkTitle" type="text" maxlength="90" required placeholder="e.g. Official TOEIC practice" />
+        </label>
+
+        <label class="field">
+          <span>Link</span>
+          <input id="linkUrl" type="url" required placeholder="https://..." />
+        </label>
+
+        <label class="field">
+          <span>Memo</span>
+          <textarea id="linkMemo" rows="4" maxlength="500" placeholder="Why this is useful, or when to use it."></textarea>
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button class="ghost-button" id="cancelAddLinkDialog" type="button">Cancel</button>
+        <button class="primary-button" type="submit">Save link</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal memo-modal" id="addMemoDialog" aria-labelledby="addMemoTitle">
+    <form id="addMemoForm" method="dialog">
+      <div class="modal-header">
+        <div>
+          <p class="section-kicker">RESOURCE NOTE</p>
+          <h2 id="addMemoTitle">Add a memo.</h2>
+        </div>
+        <button class="round-button close-button" id="closeAddMemoDialog" type="button" aria-label="Close">×</button>
+      </div>
+
+      <p class="modal-intro" id="addMemoResourceTitle"></p>
+
+      <label class="field">
+        <span>New memo</span>
+        <textarea id="newMemoText" rows="6" maxlength="800" required placeholder="Add a learning note, a reminder, or a useful detail."></textarea>
+      </label>
+
+      <div class="modal-actions">
+        <button class="ghost-button" id="cancelAddMemoDialog" type="button">Cancel</button>
+        <button class="primary-button" type="submit">Add memo</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal settings-modal" id="settingsDialog" aria-labelledby="settingsTitle">
+    <form method="dialog">
+      <div class="modal-header">
+        <div>
+          <p class="section-kicker">WORKSPACE</p>
+          <h2 id="settingsTitle">Settings.</h2>
+        </div>
+        <button class="round-button close-button" id="closeSettingsDialog" type="button" aria-label="Close">×</button>
+      </div>
+
+      <div class="settings-stack">
+        <p>All scores, links, and memos are stored in this browser. Export a backup before clearing browser data or moving to another device.</p>
+        <button class="settings-button" id="exportFromSettingsButton" type="button">Export backup</button>
+        <button class="settings-button danger-button" id="resetButton" type="button">Reset all local data</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="resourceCardTemplate">
+    <article class="resource-card">
+      <div class="resource-card-header">
+        <div class="resource-heading">
+          <div class="resource-meta">
+            <span class="resource-skill"></span>
+            <span class="resource-date"></span>
+          </div>
+          <h3 class="resource-title"></h3>
+        </div>
+
+        <button class="favorite-button" type="button" aria-label="Save this link">☆</button>
+      </div>
+
+      <p class="resource-initial-memo"></p>
+
+      <a class="resource-open-button" target="_blank" rel="noopener noreferrer">
+        <span>Open link</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+
+      <div class="memo-list"></div>
+
+      <div class="resource-card-footer">
+        <button class="add-memo-button" type="button">＋ Add memo</button>
+        <button class="delete-resource-button" type="button">Delete</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

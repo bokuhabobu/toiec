@@ -1,0 +1,22 @@
+GitHub Pages upload layout
+
+Upload every item in this folder directly into the ROOT of your GitHub repository.
+
+Correct repository layout:
+index.html
+styles.css
+app.js
+manifest.webmanifest
+sw.js
+README.md
+assets/
+
+Do NOT upload this ZIP file itself to GitHub.
+Instead:
+1. Extract the ZIP.
+2. Open this folder.
+3. Select all files and the assets folder inside it.
+4. Upload those selected items to the top level of your repository.
+
+GitHub Pages setting:
+Settings -> Pages -> Deploy from a branch -> main -> /(root)
